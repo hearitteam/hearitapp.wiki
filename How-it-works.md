@@ -25,4 +25,4 @@ Apart from native Android libraries, the application uses the following library:
 
 Application Data Model is described in the image below:
 
-![Data Model](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/res/mipmap-hdpi/ic_launcher.png)
+![Data Model](https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png)
