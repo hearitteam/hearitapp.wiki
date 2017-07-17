@@ -9,7 +9,7 @@
 ## Application Info
 
 The application is developed for Android devices with 5.0+ version.
-Users must accept RECORD_AUDIO and WRITE_EXTERNAL_STORAGE permissions.
+Users must accept **RECORD_AUDIO** and **WRITE_EXTERNAL_STORAGE** permissions.
 
 <a name="lib" />
 
