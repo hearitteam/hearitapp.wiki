@@ -1,4 +1,4 @@
-
+![Hear It](https://github.com/hearitteam/hearitapp/blob/master/wiki_res/HearIt_banner.png)
 
 1. <a href="#what">What Is Hear It?</a>
 2. <a href="#how">How Does Hear It Accomplish Its Goals?</a>
