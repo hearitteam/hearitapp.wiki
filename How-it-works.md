@@ -4,6 +4,7 @@
 1. <a href="#lib">Libraries</a>
 1. <a href="#db">Data Model</a>
 1. <a href="#impl">Implementation</a>
+    1. <a href="#permissions">Request Permissions and Start Activity</a>
     1. <a href="#realtime">Toggle real-time detection</a>
     1. <a href="#list">List of recorded sounds</a>
     1. <a href="#rec">Record a sound</a>
@@ -38,17 +39,44 @@ Application Data Model is described in the image below:
 ## Implementation
 
 The application implementation is divided into several functions:
+* Request Permissions and Start Activity
 * Toggle real-time detection
 * List of recorded sounds
 * Record a sound
 * Matched sound alert
 * Matching algorithm processing
 
+<a name="permissions" />
+
+### Request Permissions and Start Activity
+
+The main Activity of the applciation is [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java).
+Each time the application is run, this Activity checks that the mandatory permissions are granted:
+* **RECORD_AUDIO**
+* **WRITE_EXTERNAL_STORAGE**
+
+This is done with the following code:
+
+    private void requestPermissionWriteStorage() {
+        if (ContextCompat.checkSelfPermission(this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                    MY_PERMISSIONS_REQUEST_WRITE_EXTERNAL_STORAGE);
+        } else {
+            requestPermissionRecordAudio();
+        }
+    }
+
+Where it's checked if the user has already given the grant for that specific permission. If not, the user will be prompted with the request and the application will idle until the user takes a decision.
+After the user decision, the callback [onRequestPermissionsResult](https://developer.android.com/reference/android/support/v4/app/ActivityCompat.OnRequestPermissionsResultCallback.html) will be called.
+
 <a name="realtime" />
 
 ### Toggle real-time detection
 
-In the main Activity [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java) users can activate and deactivate the Service which listens in background to detect sounds.
+In the main Activity [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java) users can activate and deactivate the Service which listens in background for sounds detection.
 
 <a name="list" />
 
