@@ -109,7 +109,15 @@ Each time the Activity is resumed, the current status of the service is retrieve
 
 ### List of recorded sounds
 
-xx
+By clicking on _R.id.show_list_ button in [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java), the Activity which shows the list of sounds is displayed: [HiSoundListActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiSoundListActivity.java).
+
+![HiSoundListActivity](https://github.com/hearitteam/hearitapp/blob/master/wiki_res/HiSoundListActivity.png)
+
+Here users can:
+* listen to the recorded sound
+* delete a specific sound
+* clear all the recorded sounds (option in the top bar)
+* add a new sound (floating button on the bottom-right)
 
 <a name="rec" />
 
