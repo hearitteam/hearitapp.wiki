@@ -32,7 +32,7 @@ Apart from native Android libraries, the application uses the following library:
 
 Application Data Model is described in the image below:
 
-<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png" alt="DataModel" height="267" width="618">
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png" alt="DataModel" height="178" width="412">
 
 <a name="impl" />
 
@@ -169,4 +169,12 @@ This Activity is launched from [HiMatchedReceiver.java](https://github.com/heari
 
 ### Matching algorithm processing
 
-xx
+[HiMainService.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainService.java) is the background service responsible for the detection of sounds.
+It launches another thread [HiMatchingThread.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiMatchingThread.java) on which sounds are retrieved and processed by HearIt algorithm.
+
+For each chunk of sound data, **matchChunk** method is called on [HiMatchingAlgorithm.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiMatchingAlgorithm.java). This method calls 
+    
+    private String calculateHash(ArrayList<Short> audio)
+ 
+which implements the real algorithm logic.
+
