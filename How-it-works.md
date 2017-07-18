@@ -127,6 +127,9 @@ Here users can:
 
 [HiRecordSoundActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiRecordSoundActivity.java) Activity is used to chose a filename and to start the recording sound thread 
 [HiRecorderThread.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiRecorderThread.java).
+
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/3_rec1.png" alt="HiRecordSoundActivity" height="308" width="180"> <img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/4_rec2.png" alt="HiRecorderThread" height="308" width="180">
+
 HiRecordSoundActivity.java must implement a public Interface **HiRecorderThread.HiRecorderCallback** which is used to give back the control to the Activity once the recording is ended.
 HiRecorderThread records the audio by using Android object [AudioRecord](https://developer.android.com/reference/android/media/AudioRecord.html). With this, we can **read** byte streams that will fill an array of shorts (here called **buffer**).
 Once the user stops the recording phase, a callback will be called
