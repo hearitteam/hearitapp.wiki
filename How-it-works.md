@@ -137,7 +137,10 @@ Once the user stops the recording phase, a callback will be called
     protected void onPostExecute(Void result) {
         callback.onFinishRecording(audio);
     }
-and HiRecordSoundActivity.java will take back the control. It will trigger the algorithm and this will save the sound fingerprints in the local DB:
+and HiRecordSoundActivity.java will take back the control. 
+It will:
+* trigger the algorithm
+* save the sound fingerprints in the local DB
 
     @Override public void onFinishRecording(ArrayList<Short> audio) {
         HiAlgorithm algorithm = new HiAlgorithm();
