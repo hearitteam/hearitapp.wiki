@@ -177,4 +177,27 @@ For each chunk of sound data, **matchChunk** method is called on [HiMatchingAlgo
     private String calculateHash(ArrayList<Short> audio)
  
 which implements the real algorithm logic.
+The algorithm is divided into several steps:
+1. <a href="#fft">Transform time-domain sound data into frequency domain (FFT)</a>
 
+<a name="algorithm" />
+
+#### Transform time-domain sound data into frequency domain (STFT)
+First we create an array of complex numbers with imaginary part set to 0:
+
+        //For all the chunks:
+        for (int i = 0; i < HiSoundParams.CHUNK_SIZE; i++) {
+            //Put the time domain data into a complex number with imaginary part as 0:
+            complex[i] = new Complex(audio.get(i), 0);
+        }
+
+and then we perform a FFT on it and we put the result on a matrix of Complex numbers:
+
+        //Perform FFT analysis on the chunk:
+        matrix = FFT.fft(complex);
+
+> **NOTE: _At the real-time detection step we perform all the algorithm for every chunk of data and we try to match each audio buffer. This means that the matrix will be filled only with one single array of Complex numbers (so it is itself an array). This is different from the algorithm applied when recording a sound (in [HiAlgorithm.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiAlgorithm.java)) where all the matrix is filled and every chunk of data is then analysed and transformed into a fingerprint to be saved into the local db)._**
+
+As this is done for each chunk of data, we have just performed a [Short-time Fourier transform](https://en.wikipedia.org/wiki/Short-time_Fourier_transform).
+
+...
