@@ -39,12 +39,12 @@ Application Data Model is described in the image below:
 ## Implementation
 
 The application implementation is divided into several functions:
-* Request Permissions and Start Activity
-* Toggle real-time detection
-* List of recorded sounds
-* Record a sound
-* Matched sound alert
-* Matching algorithm processing
+* <a href="#permissions">Request Permissions and Start Activity</a>
+* <a href="#realtime">Toggle real-time detection</a>
+* <a href="#list">List of recorded sounds</a>
+* <a href="#rec">Record a sound</a>
+* <a href="#matched">Matched sound alert</a>
+* <a href="#algorithm">Matching algorithm processing</a>
 
 <a name="permissions" />
 
