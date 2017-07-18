@@ -125,8 +125,15 @@ Here users can:
 
 ### Record a sound
 
-xx
-
+[HiRecordSoundActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiRecordSoundActivity.java) Activity is used to chose a filename and to start the recording sound thread 
+[HiRecorderThread.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiRecorderThread.java).
+HiRecordSoundActivity.java must implement a public Interface **HiRecorderThread.HiRecorderCallback** which is used to give back the control to the Activity once the recording is ended.
+HiRecorderThread records the audio by using Android object [AudioRecord](https://developer.android.com/reference/android/media/AudioRecord.html). With this, we can **read** byte streams that will fill an array of shorts (here called **buffer**).
+Once the user stops the recording phase, a callback will be called
+    protected void onPostExecute(Void result) {
+        callback.onFinishRecording(audio);
+    }
+and HiRecordSoundActivity.java will take back the control.
 <a name="matched" />
 
 ### Matched sound alert
