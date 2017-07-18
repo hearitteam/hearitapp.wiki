@@ -3,6 +3,8 @@
 1. <a href="#info">Application Info</a>
 2. <a href="#lib">Libraries</a>
 3. <a href="#db">Data Model</a>
+4. <a href="#impl">Implementation</a>
+4.1 <a href="#rec">Record a sound</a>
 
 <a name="info" />
 
@@ -26,3 +28,15 @@ Apart from native Android libraries, the application uses the following library:
 Application Data Model is described in the image below:
 
 ![Data Model](https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png)
+
+<a name="impl" />
+
+## Implementation
+
+The application implementation is divided into several functions:
+
+<a name="rec" />
+
+## Record a sound
+
+To record a sound
