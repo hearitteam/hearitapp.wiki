@@ -130,13 +130,24 @@ Here users can:
 
 <img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/3_rec1.png" alt="HiRecordSoundActivity" height="308" width="180"> <img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/4_rec2.png" alt="HiRecorderThread" height="308" width="180">
 
-HiRecordSoundActivity.java must implement a public Interface **HiRecorderThread.HiRecorderCallback** which is used to give back the control to the Activity once the recording is ended.
-HiRecorderThread records the audio by using Android object [AudioRecord](https://developer.android.com/reference/android/media/AudioRecord.html). With this, we can **read** byte streams that will fill an array of shorts (here called **buffer**).
+**HiRecordSoundActivity.java** must implement the public Interface **HiRecorderThread.HiRecorderCallback**, used to give back the control to the Activity once the recording is ended.
+
+**HiRecorderThread.java** records the audio by using Android object [AudioRecord](https://developer.android.com/reference/android/media/AudioRecord.html). With this, we can **read** byte streams that will fill an array of shorts (here called **buffer**).
 Once the user stops the recording phase, a callback will be called
     protected void onPostExecute(Void result) {
         callback.onFinishRecording(audio);
     }
-and HiRecordSoundActivity.java will take back the control.
+and HiRecordSoundActivity.java will take back the control. It will trigger the algorithm and this will save the sound fingerprints in the local DB:
+
+    @Override public void onFinishRecording(ArrayList<Short> audio) {
+        HiAlgorithm algorithm = new HiAlgorithm();
+        List<String> soundHash = algorithm.transformSound(fileName, audio);
+
+        for (String hash : soundHash) {
+            HiDBUtils.saveHashAndSound(hash, fileName, 0);
+        }
+    }
+
 <a name="matched" />
 
 ### Matched sound alert
