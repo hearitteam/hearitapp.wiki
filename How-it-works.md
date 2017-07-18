@@ -79,6 +79,32 @@ The logic is cascading request for WRITE_EXTERNAL_STORAGE, then RECORD_AUDIO and
 
 In the main Activity [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java) users can activate and deactivate the Service which listens in background for sounds detection.
 
+Service is toggled by clicking on the image. Each click will execute the following code:
+
+    private void setService() {
+        if (!isListenerServiceRunning()) {
+            startService(new Intent(getBaseContext(), HiMainService.class));
+            listen_sound.startAnimation(AnimationUtils.loadAnimation(act, R.anim.rotate));
+        } else {
+            stopService(new Intent(getBaseContext(), HiMainService.class));
+            listen_sound.clearAnimation();
+        }
+    }
+
+Each time the Activity is resumed, the current status of the service is retrieved with:
+
+    private boolean isListenerServiceRunning() {
+        String listenerService = HiMainService.class.toString().replace("class ", "");
+
+        ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (listenerService.equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 <a name="list" />
 
 ### List of recorded sounds
