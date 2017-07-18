@@ -1,10 +1,10 @@
 
 
 1. <a href="#info">Application Info</a>
-2. <a href="#lib">Libraries</a>
-3. <a href="#db">Data Model</a>
-4. <a href="#impl">Implementation</a>
-4.1 <a href="#rec">Record a sound</a>
+1. <a href="#lib">Libraries</a>
+1. <a href="#db">Data Model</a>
+1. <a href="#impl">Implementation</a>
+    1. <a href="#rec">Record a sound</a>
 
 <a name="info" />
 
@@ -34,9 +34,14 @@ Application Data Model is described in the image below:
 ## Implementation
 
 The application implementation is divided into several functions:
+* Toggle real-time detection
+* List of recorded sounds
+* Record a sound
+* Matched sound alert
+* Matching algorithm processing
 
 <a name="rec" />
 
-## Record a sound
+### Toggle real-time detection
 
-To record a sound
+In the main Activity [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java) users can activate and deactivate the Service which listens in background to detect sounds.
