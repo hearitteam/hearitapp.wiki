@@ -52,8 +52,8 @@ The application implementation is divided into several functions:
 
 The main Activity of the applciation is [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java).
 Each time the application is run, this Activity checks that the mandatory permissions are granted:
-* **RECORD_AUDIO**
 * **WRITE_EXTERNAL_STORAGE**
+* **RECORD_AUDIO**
 
 This is done with the following code:
 
@@ -71,6 +71,7 @@ This is done with the following code:
 
 Where it's checked if the user has already given the grant for that specific permission. If not, the user will be prompted with the request and the application will idle until the user takes a decision.
 After the user decision, the callback [onRequestPermissionsResult](https://developer.android.com/reference/android/support/v4/app/ActivityCompat.OnRequestPermissionsResultCallback.html) will be called.
+The logic is cascading request for WRITE_EXTERNAL_STORAGE, then RECORD_AUDIO and in the end the app, **only if both permissions are granted**, will be **started**.
 
 <a name="realtime" />
 
