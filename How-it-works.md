@@ -178,7 +178,7 @@ For each chunk of sound data, **matchChunk** method is called on [HiMatchingAlgo
  
 which implements the real algorithm logic.
 The algorithm is divided into several steps:
-1. <a href="#fft">Transform time-domain sound data into frequency domain (FFT)</a>
+1. <a href="#fft">Transform time-domain sound data into frequency domain (STFT)</a>
 
 <a name="algorithm" />
 
@@ -200,4 +200,4 @@ and then we perform a FFT on it and we put the result on a matrix of Complex num
 
 As this is done for each chunk of data, we have just performed a [Short-time Fourier transform](https://en.wikipedia.org/wiki/Short-time_Fourier_transform).
 
-...
+TO BE CONTINUED...
