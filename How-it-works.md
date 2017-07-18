@@ -113,7 +113,7 @@ Each time the Activity is resumed, the current status of the service is retrieve
 
 By clicking on _R.id.show_list_ button in [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java), the Activity which shows the list of sounds is displayed: [HiSoundListActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiSoundListActivity.java).
 
-![HiSoundListActivity](https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/2_list.png)
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/2_list.png" alt="HiSoundListActivity" height="308" width="180">
 
 Here users can:
 * listen to the recorded sound
