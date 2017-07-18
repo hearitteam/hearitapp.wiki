@@ -153,7 +153,17 @@ It will **trigger the algorithm** and **save the sound fingerprints** in the loc
 
 ### Matched sound alert
 
-xx
+[HiMatchedActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMatchedActivity.java) 
+is the Activity that is called each time a sound is matched by the background Service 
+[HiMainService.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainService.java).
+
+The only task it does is to show an image (fixed for the moment) and to take the sound name from the Intent Extras:
+
+    soundNameView.setText(getIntent().getStringExtra("soundName"));
+
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/5_match.png" alt="HiMatchedActivity" height="308" width="180">
+
+This Activity is launched from [HiMatchedReceiver.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMatchedReceiver.java) which extends Android [BroadcastReceiver](https://developer.android.com/reference/android/content/BroadcastReceiver.html) to intercept the Broadcast Message (everis.com.hearit.matchedSound) sent by **HiMainService.java**.
 
 <a name="algorithm" />
 
