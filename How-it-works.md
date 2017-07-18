@@ -32,7 +32,7 @@ Apart from native Android libraries, the application uses the following library:
 
 Application Data Model is described in the image below:
 
-<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png" alt="DataModel" height="356" width="824">
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/Data%20Model.png" alt="DataModel" height="267" width="618">
 
 <a name="impl" />
 
