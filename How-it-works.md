@@ -79,7 +79,7 @@ The logic is cascading request for WRITE_EXTERNAL_STORAGE, then RECORD_AUDIO and
 
 In the main Activity [HiMainActivity.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/HiMainActivity.java) users can activate and deactivate the Service which listens in background for sounds detection.
 
-<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/1_realtime.png" alt="HiMainActivity" height="616" width="360">
+<img src="https://github.com/hearitteam/hearitapp/blob/master/wiki_res/screenshots/1_realtime.png" alt="HiMainActivity" height="308" width="180">
 
 Service is toggled by clicking on the image. Each click will execute the following code:
 
