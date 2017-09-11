@@ -10,7 +10,9 @@
     1. <a href="#rec">Record a sound</a>
     1. <a href="#matched">Matched sound alert</a>
     1. <a href="#algorithm">Matching algorithm processing</a>
-
+        1. <a href="#fft">Transform time-domain sound data into frequency domain (STFT)</a>
+        1. <a href="#fingerprint">Fingerprint calculation</a>
+        1. <a href="#matchinglogic">Matching logic</a>
 <a name="info" />
 
 ## Application Info
@@ -178,9 +180,7 @@ For each chunk of sound data, **matchChunk** method is called on [HiMatchingAlgo
  
 which implements the real algorithm logic.
 The algorithm is divided into several steps:
-1. <a href="#fft">Transform time-domain sound data into frequency domain (STFT)</a>
-
-<a name="algorithm" />
+1. <a name="fft" href="#fft">Transform time-domain sound data into frequency domain (STFT)</a>
 
 #### Transform time-domain sound data into frequency domain (STFT)
 First we create an array of complex numbers with imaginary part set to 0:
@@ -200,4 +200,153 @@ and then we perform a FFT on it and we put the result on a matrix of Complex num
 
 As this is done for each chunk of data, we have just performed a [Short-time Fourier transform](https://en.wikipedia.org/wiki/Short-time_Fourier_transform).
 
-TO BE CONTINUED...
+
+1. <a name="fingerprint" href="#fingerprint">Fingerprint calculation</a>
+
+Before seeing how the sound fingerprint is created, we need to understand the concepts of bins. The human ear is capable of hearing from 20 Hz to 20000 Hz.
+
+The actual lowest and highest limits handled by the application right now are defined as static parameters at 400 Hz and 10000 Hz. This is the range between the human ear is capable of distinguishing sounds.
+
+The 400 to 10000 range has been divided in different bins. Method is called from [HiAlgorithmUtils.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiAlgorithm.java)
+
+    public static int[] generateLogSpace(int min, int max, int logBins) {
+        double logarithmicBase = Math.E;
+        double logMin = Math.log(min);
+        double logMax = Math.log(max);
+        double delta = (logMax - logMin) / logBins;
+        //int[] indexes = new int[logBins + 1];
+        double accDelta = 0;
+        int[] RANGE = new int[logBins + 1];
+        for (int i = 0; i < logBins; i++) {
+            RANGE[i] = (int) Math.pow(logarithmicBase, logMin + accDelta);
+            accDelta += delta;// accDelta = delta * i
+        }
+        RANGE[logBins] = HiSoundParams.UPPER_LIMIT;
+    
+        //for (int r : RANGE) {
+        //HiUtils.log("HiAlgorithm", "Bins: " + r);
+        //}
+    
+        return RANGE;
+    }
+
+Bin ranges are calculated logarithmically, so that bins closer to the upper limit have a wider range than bins closer to the lower limit. This logic simulates once more the human ear, which it is more able to distinguish similar sounds at lower frequencies than it is at higher frequencies.
+
+The number of bins is determined by a static parameter which has been set to 8 as a default. The less the bins, the more the risk to wrongly match different sounds. The more the bins, the more the risk to wrongly not match the same sound.
+
+Let’s now see how the fingerprint is created:
+
+    for (int k = HiSoundParams.MIN_K; k < HiSoundParams.MAX_K; k++) {
+        float freq = HiSoundParams.FREQ_RES * (k + 1);
+    
+        double mag = Math.sqrt(
+                (matrix[k].re() * matrix[k].re()) + (matrix[k].im() * matrix[k].im())
+        );
+
+        //Find out which range we are in:
+        int bin = HiAlgorithmUtils.getIndex(HiSoundParams.RANGE, freq);
+    
+        double power = mag * mag;
+        //Save the highest power and corresponding frequency:
+        if (power > highScores[bin]) {
+            //HiUtils.log("Saved highscore", "mag: " + mag + " freq: " + freq);
+            highScores[bin] = power;
+            recordPoints[bin] = (int) freq;
+        }
+    }
+
+For every possible frequency between the lower and upper limit, we calculate the power of that frequency for the given sound.
+For every bin range, we register only the frequency having the highest power
+So for every chunk of sound, we register the 8 frequencies (one for each bin range) having the highest power
+Finally an hash is generated with the given results (at the moment the hash is a simple concatenation of the frequencies), obtaining the sound fingerprint.
+
+1. <a name="matchinglogic" href="#matchinglogic">Matching logic</a>
+
+After the calculateHash method returns the hascode, the actual matching method is called
+
+    return PartialMatched(allSound, hash);
+
+In this method we compare every frequency of the given sound with every frequency of the recorded sounds list.
+Then, if the percentage of identical frequencies is higher:
+
+    private List<String> PartialMatched(List<HiSound> allSound, String hash) {
+    
+        List<String> soundMatched = new ArrayList<>();
+    
+        String[] hashSplit = hash.split(" ");
+    
+        int[] arrayHash = new int[hashSplit.length];
+        for (int i = 0; i < hashSplit.length; i++) {
+            arrayHash[i] = Integer.parseInt(hashSplit[i]);
+        }
+    
+        for (int i = 0; i < allSound.size(); i++) {
+    
+            int countEquals = 0;
+            int[] soundArrayHash = allSound.get(i).getArrayHash();
+            HiSound sound = allSound.get(i);
+    
+            for (int j = 0; j < soundArrayHash.length; j++) {
+                if (arrayHash[j] == soundArrayHash[j]) {
+                    countEquals++;
+                }
+            }
+    }
+
+Then, if the percentage of identical frequencies is higher than 77% (parameter in [HiSoundParams.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiSoundParams.java)), the sound is added to the list of matched sounds:
+
+    int percentage = ((countEquals * 100) / soundArrayHash.length);
+
+    if (percentage >= HiSoundParams.PERCENTAGE_MATCHED) {
+        String soundName = sound.getName();
+        if (!soundMatched.contains(soundName)) {
+            soundMatched.add(soundName);
+        }
+        // HiUtils.log("HiMatchingAlgorithm", "matched: " + hash + "   with: " + soundName);
+    }
+
+> **NOTE: _The percentage of matched frequencies is influenced by the recorded sound length. So, in order to be inserted in the sound matched list, a longer sound needs more matched frequencies than a shorter one._**
+
+The list is then returned to the main thread [HiMatchingThread.java](https://github.com/hearitteam/hearitapp/blob/master/mobile/src/main/java/everis/com/hearit/sound/HiMatchingThread.java), which is still listening.
+Since there might be more sounds that match the chunk, for every returned list of matched sounds, this method updates the count value of every matched sound in the matchedMap. The first matched sound that gets more counts than the MATCHED_HITS_THRESHOLD is the winner! Recording is stopped and “Matched sound alert” is called.
+
+    if (!matchedSounds.isEmpty()) {
+    
+        Integer maxMatched = 0;
+    
+        for (String s : matchedSounds) {
+    
+            Integer count = matchedMap.get(s);
+    
+            if (count == null) {
+                count = 1;
+            } else {
+                count++;
+            }
+    
+            matchedMap.put(s, count);
+    
+            if (count >= HiSoundParams.MATCHED_HITS_THRESHOLD && count > maxMatched) {
+                maxMatched = count;
+                matchedSound = s;
+            }
+        }
+    
+        if (matchedSound != null) {
+            isRecording = false;
+        }
+    
+    }
+
+If for a few consecutive times there is no match between the listened sound and the recorded sounds list, the hashMap gets cleaned. This way new catched sounds will not be influenced by previous sounds counting
+
+    [...]
+    } else {
+        mismatched++;
+    
+        if (mismatched >= HiSoundParams.MISSING_BEFORE_RESET) {
+            mismatched = 0;
+            matchedMap = new HashMap<>();
+            //HiUtils.log("HiMatchingAlgorithm", "clear map");
+        }
+    }
